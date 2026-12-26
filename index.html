@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relic Wear | Official Coming Soon</title>
+  <meta name="description" content="Relic Wear — Clothing &amp; Streetwear Apparel. Official website coming soon.">
+  <link rel="canonical" href="https://relicwear.github.io/">
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Relic Wear</a>
+      <div class="header-meta">
+        <span class="category">Clothing &amp; Streetwear Apparel</span>
+        <span class="status">Official Coming Soon</span>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Clothing &amp; Streetwear Apparel</p>
+        <h1 id="title">Relic Wear</h1>
+        <p class="lead">Australian print-on-demand streetwear apparel. Limited graphic drops are coming soon.</p>
+        <div class="actions">
+          <a class="button" href="#mailing-list">Join the Mailing List</a>
+          <a class="button secondary" href="#about">Discover Relic Wear</a>
+        </div>
+        
+      </div>
+      <div class="logo-panel">
+        <img src="./logo.svg" alt="Relic Wear logo" width="380" height="212">
+      </div>
+    </section>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Official Coming Soon</p>
+          <h2 id="about-title">The Brand</h2>
+          <p>Relic Wear is an Australian print-on-demand streetwear apparel brand. This is our official placeholder website; details of our first collection will be shared here soon.</p>
+        </div>
+        <ul class="cards">
+          <li class="card"><p class="card-tag">Apparel</p><h3>Streetwear</h3><p>Clothing and streetwear apparel from Relic Wear.</p></li>
+          <li class="card"><p class="card-tag">Made to Order</p><h3>Print on Demand</h3><p>Australian print-on-demand apparel.</p></li>
+          <li class="card"><p class="card-tag">Coming Soon</p><h3>Limited Graphic Drops</h3><p>Limited graphic drops are on the way. Join the mailing list for updates.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="wrap mail-wrap" id="mailing-list" aria-labelledby="mail-title">
+      <div class="mail">
+        <div>
+          <h2 id="mail-title">Join the Mailing List</h2>
+          <p>Sign up for news and updates from Relic Wear.</p>
+        </div>
+        <div>
+          <!--
+            MAILING LIST ENDPOINT: this form is a placeholder and does not send or store emails yet.
+            To start collecting live sign-ups, add ONE free form-service URL as the action (and method="post"), e.g.
+              Formspree:  <form ... action="https://formspree.io/f/YOUR_FORM_ID" method="post">
+              Buttondown: <form ... action="https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME" method="post">
+              Mailchimp:  <form ... action="https://YOUR_DC.list-manage.com/subscribe/post?u=YOUR_U&amp;id=YOUR_LIST_ID" method="post">
+            The inline script only shows the placeholder message while the form has no action; once an action is set it submits normally.
+            Keep the email field name="email" for Formspree and Buttondown. For Mailchimp, change the email field name to "EMAIL".
+          -->
+          <form id="mailing-list-form" novalidate>
+            <label for="ml-email">Email address (required)</label>
+            <div class="form-row">
+              <input id="ml-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="ml-note ml-status">
+              <button class="button" type="submit">Join Mailing List</button>
+            </div>
+            <p class="form-note" id="ml-note">This is a placeholder form. Email addresses are not sent or stored yet.</p>
+            <p class="form-status" id="ml-status" role="status" aria-live="polite"></p>
+            <noscript><p class="form-note">Mailing list sign-ups are not available yet.</p></noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Relic Wear</p>
+      <p><a href="https://southerncrosswrestling.github.io" target="_blank" rel="noopener">Official Sponsor of Southern Cross Wrestling</a></p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    "use strict";
+    var form = document.getElementById("mailing-list-form");
+    var input = document.getElementById("ml-email");
+    var status = document.getElementById("ml-status");
+    function show(message, ok) {
+      status.textContent = message;
+      status.className = "form-status " + (ok ? "ok" : "error");
+      input.setAttribute("aria-invalid", ok ? "false" : "true");
+    }
+    input.addEventListener("input", function () {
+      status.textContent = "";
+      status.className = "form-status";
+      input.removeAttribute("aria-invalid");
+    });
+    form.addEventListener("submit", function (e) {
+      var email = String(input.value || "").trim();
+      input.value = email;
+      if (!email) {
+        e.preventDefault();
+        show("Please enter your email address.", false);
+        input.focus();
+        return;
+      }
+      if (!input.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        e.preventDefault();
+        show("Please enter a valid email address, like you@example.com.", false);
+        input.focus();
+        return;
+      }
+      var action = (form.getAttribute("action") || "").trim();
+      if (!action || action === "#") {
+        e.preventDefault();
+        show("Your email address is valid, but this is a placeholder form. Your email has not been sent or saved. Please check back when mailing list sign-ups open.", true);
+        form.reset();
+        input.removeAttribute("aria-invalid");
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
